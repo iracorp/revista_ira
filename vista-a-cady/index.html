@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<link rel="icon" href="data:,">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Vista a Cady</title>
+<style>
+:root{--verde:#0b4a2e;--rosa:#ff4fa0;--rosa2:#ffd6ea;--fundo:#fff4f9;--texto:#5a1d3d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:#2a1020;display:flex;flex-direction:column;align-items:center}
+header{width:100%;max-width:520px;padding:12px 16px 4px;display:flex;align-items:baseline;justify-content:space-between}
+.logo{font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:28px;color:var(--verde);letter-spacing:1px}
+.sub{font-size:13px;color:#8a3a62;font-weight:700}
+.palco{position:relative;width:100%;max-width:520px;height:58vh;min-height:360px;display:flex;justify-content:center;
+  background:radial-gradient(ellipse at 50% 92%,#ffc2dc 0 18%,transparent 19%),radial-gradient(circle at 50% 35%,#ffe9f3,#ffc6df 70%,#ffadd0);border-radius:0 0 26px 26px;overflow:hidden}
+canvas{height:100%;width:100%;display:block;touch-action:manipulation}
+#carregando{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8a3a62;font-weight:700}
+.dica{font-size:12.5px;color:#8a3a62;text-align:center;padding:8px 16px 0;max-width:520px}
+.abas{display:flex;gap:6px;width:100%;max-width:520px;padding:10px 12px 0;overflow-x:auto;scrollbar-width:none}
+.abas::-webkit-scrollbar{display:none}
+.aba{flex:0 0 auto;padding:9px 14px;border:0;border-radius:999px;background:#fff;font-weight:700;color:var(--texto);font-size:14px}
+.aba.on{background:var(--verde);color:#fff}
+.opcoes{width:100%;max-width:520px;padding:10px 12px 0;display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;min-height:112px}
+.opcoes::-webkit-scrollbar{display:none}
+.op{flex:0 0 auto;width:84px;border:3px solid transparent;border-radius:16px;background:#fff;padding:0 0 6px;font-size:11.5px;font-weight:700;color:var(--texto);text-align:center;overflow:hidden}
+.op img{width:100%;height:78px;object-fit:cover;display:block;margin-bottom:4px;background:#ffe2ee}
+.op.on{border-color:var(--rosa)}
+.grupo{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;padding-right:6px}
+.grupo b{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#8a3a62}
+.cores{display:flex;gap:8px}
+.cor{width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #0002;padding:0}
+.cor.on{box-shadow:0 0 0 3px var(--rosa)}
+.acoes{display:flex;gap:8px;width:100%;max-width:520px;padding:12px 12px 24px}
+.acoes button{flex:1;padding:13px 6px;border-radius:14px;border:0;font-weight:700;font-size:14px}
+.sec{background:#fff;color:var(--texto)}
+.pri{background:var(--rosa);color:#fff}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .2s}
+#veredito{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#2a102099;padding:24px;z-index:5}
+.card{background:#fff;border-radius:22px;padding:24px 22px;max-width:340px;text-align:center}
+.selo{display:inline-block;font-family:Georgia,serif;font-weight:900;font-size:30px;border:4px solid;padding:4px 16px;border-radius:10px;transform:rotate(-6deg);margin-bottom:14px}
+.card p{margin:0 0 6px;line-height:1.45;font-size:15px}
+.card small{display:block;color:#8a3a62;margin-bottom:14px}
+.card button{padding:11px 20px;border-radius:12px;border:0;background:var(--verde);color:#fff;font-weight:700;font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="logo">IRA</div><a class="sub" href="../#jogo" style="text-decoration:none">&larr; Voltar pra revista</a></header>
+<div class="palco" id="palco"><div id="carregando">Chamando a Cady…</div><canvas id="cv"></canvas></div>
+<div class="dica" id="dica">Toque na Cady: na barriga, na cabeça, no cabelo ou nos pés. <button id="corpoTodo" style="border:0;background:none;color:#c2176f;font-weight:800;text-decoration:underline;font-size:12.5px;padding:0">Ver de corpo inteiro</button></div>
+<div class="abas" id="abas"></div>
+<div class="opcoes" id="opcoes"></div>
+<div class="acoes">
+  <button class="sec" id="recomecar">Recomeçar</button>
+  <button class="pri" id="mandar">Mandar pra IRA</button>
+</div>
+<div id="flash"></div>
+<div id="veredito"><div class="card">
+  <div class="selo" id="selo">APROVADO</div>
+  <p id="frase"></p>
+  <small>IRA</small>
+  <button id="fechar">Continuar</button>
+</div></div>
+
+<script>
+// Cena em pixels da arte. A Cady é a imagem base; penteados são camadas por cima; a maquiagem é desenhada.
+const W=744,H=1746,PIVO={x:372,y:1740};
+const LABIOS={x:372,y:414,l:23,t:11,b:12},OLHOS=[{x:330,y:344},{x:414,y:344}],BOCHECHAS=[{x:314,y:394},{x:431,y:394}];
+const PENTEADOS=[['colado','Colado'],['natal','Laço de Natal'],['broche','Diva 40'],['cachinhos','Cachinhos'],['colmeia','Colmeia'],
+  ['molde','Molde'],['lacos','Laços de trança'],['diva','Cachos de diva'],['coroa','Coroa de tranças'],['juba','Juba 80'],
+  ['perola','Pérola'],['torre','Torre'],['pinup','Pin-up']];
+const BATONS=[[null,'Nude'],['#d0102e','Vermelho Natal'],['#ff3d8b','Pink'],['#7a1030','Vinho'],['#b84a62','Rosé'],['#5a2a8a','Ameixa']];
+const SOMBRAS=[[null,'Sem'],['#e2b04a','Dourada'],['#ff6fb0','Rosa'],['#2f8f5b','Verde'],['#8a5cff','Lilás'],['#c0c6d4','Prata']];
+const BLUSHES=[[null,'Sem'],['#ff6f9f','Rosado'],['#ff9a6b','Pêssego'],['#e0283f','Natalino']];
+const MAKES=[['sem','Sem make'],['natural','Natural Glam'],['natal','Natal'],['estrela','Estrela Rebelde'],['gelo','Gelo Azul'],['galaxia','Sonho Galáctico'],['cristal','Diva Cristal'],['arabesco','Arabesco'],['borboleta','Borboleta']];
+const UNHAS=[[null,'Natural'],['#d0102e','Vermelha'],['#ff4fa8','Pink'],['#f4f0e8','Branca'],['#e2b04a','Dourada'],['#1c1418','Preta']];
+
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tela=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
+let corpo,corpoSem,corpoTop,corpoSemTop,unhaMask,cab={},est={pent:'colado',make:'sem',batom:0,sombra:0,blush:0,unha:0,cima:null,baixo:null,vest:null,pes:null};
+const ROSTO={x:300,y:310},EXPR=['riso','carinho','surpresa','pisca','fecha'];let rosto={},boca={},cara=null,caraAte=0,proxPisca=performance.now()+2500;
+const CAM={meio:{cx:372,cy:640,h:1180},inteiro:{cx:372,cy:873,h:1790},busto:{cx:372,cy:415,h:730}};let cam={...CAM.inteiro},camAlvo=CAM.inteiro,DPR=1,K=1,OX=0,OY=0;
+let reac=null,bolha=null,coracoes=[],cabeloSacode=0,t0=performance.now(),aba='pent';
+const rand=(a,b)=>a+Math.random()*(b-a);
+function carregar(src){return new Promise((ok,erro)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=erro;i.src=src;});}
+
+
+// Roupas: cada peça é uma camada recortada do mesmo corpo. pos = canto da peça na cena.
+const RPOS={"c-camisa": [220, 456], "c-pelucia": [181, 509], "c-hera": [236, 474], "b-pelucia": [217, 744], "p-pelucia": [153, 799], "v-cetim": [178, 458], "v-veu": [132, 474], "c-concha": [266, 404], "b-concha": [234, 776], "p-concha": [187, 974], "c-jardim": [261, 379], "b-jardim": [229, 776], "p-jardim": [179, 1201], "b-hera": [135, 672], "c-vinho": [258, 473], "b-vinho": [157, 693], "p-vinho": [193, 904], "c-noir": [138, 456], "b-noir": [130, 776], "c-cereja": [168, 382], "b-cereja": [230, 759], "p-cereja": [195, 1230], "c-cerejeira": [244, 450], "b-cerejeira": [204, 771], "p-cerejeira": [188, 1108], "c-barroco": [150, 380], "b-barroco": [223, 767], "p-barroco": [186, 974], "c-rosa": [255, 378], "b-rosa": [214, 756], "p-rosa": [178, 1453], "b-xadrez": [208, 761], "p-xadrez": [193, 923]};
+const ROUPAS={
+  cima:[['c-camisa','Camisa xadrez'],['c-pelucia','Corset de pelúcia'],['c-concha','Corset dourado'],['c-jardim','Top de miçanga'],['c-hera','Body de hera'],['c-vinho','Drapeado vinho'],['c-noir','Body noir'],['c-cereja','Cardigan cereja'],['c-cerejeira','Regata cerejeira'],['c-barroco','Bolero barroco'],['c-rosa','Corset cristal']],
+  baixo:[['b-xadrez','Saia xadrez'],['b-pelucia','Saia de pelúcia'],['b-concha','Saia de franja'],['b-jardim','Saia de flores'],['b-hera','Saia de hera'],['b-vinho','Hot pant vinho'],['b-noir','Calça de renda'],['b-cereja','Short cereja'],['b-cerejeira','Saia brocado'],['b-barroco','Saia barroca'],['b-rosa','Saia de tule']],
+  vest:[['v-cetim','Cetim antigo'],['v-veu','Véu noturno']],
+  pes:[['p-xadrez','Meia azul'],['p-pelucia','Bota de pelúcia'],['p-concha','Estrela-do-mar'],['p-jardim','Renda azul'],['p-vinho','Meia-calça preta'],['p-cereja','Bota de tachas'],['p-cerejeira','Bota de oncinha'],['p-barroco','Meia barroca'],['p-rosa','Sandália de flor']]
+};
+const COBRE_PES={'b-hera':1,'b-noir':1,'v-cetim':1,'v-veu':1};
+const XPOS={"p-pelucia": [139, 900], "v-cetim": [533, 1663], "p-concha": [252, 1284], "p-jardim": [192, 1689], "p-vinho": [139, 904], "p-cereja": [192, 1678], "p-cerejeira": [192, 1683], "p-barroco": [140, 974], "p-xadrez": [143, 995], "c-cereja": [518, 842]};const ximg={};
+const rimg={};let bracos=null;const bracosCache={};
+// arms layer with the sleeve's erase mask applied, so hidden arm skin stays hidden
+function bracosCom(k){const x=k&&ximg[k];if(!x||x===1) return bracos;
+  if(bracosCache[k]) return bracosCache[k];
+  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  g.drawImage(bracos,0,0);g.globalCompositeOperation='destination-out';g.drawImage(x,XPOS[k][0],XPOS[k][1]);
+  bracosCache[k]=c;return c;}carregar('bracos.webp?v=3').then(i=>bracos=i).catch(()=>{});
+function pegaRoupa(k){if(k&&XPOS[k]&&!ximg[k]){ximg[k]=1;carregar('x-'+k+'.webp?v=3').then(i=>ximg[k]=i).catch(()=>{});}
+  if(!k||rimg[k]) return;rimg[k]={pronta:false};carregar('r-'+k+'.webp?v=6').then(i=>{rimg[k]={pronta:true,img:i};}).catch(()=>{delete rimg[k];});}
+function desenhaRoupa(k){const r=k&&rimg[k];if(r&&r.pronta) ctx.drawImage(r.img,RPOS[k][0],RPOS[k][1]);}
+
+// Unhas: pinta a máscara das unhas com a cor escolhida.
+let unhaCor=tela(W,H),unhaFeita=-1;
+function prepararUnha(){
+  if(unhaFeita===est.unha) return;unhaFeita=est.unha;
+  const c=unhaCor.getContext('2d');c.clearRect(0,0,W,H);const cor=UNHAS[est.unha][0];if(!cor) return;
+  c.drawImage(unhaMask,0,0);c.globalCompositeOperation='source-in';c.fillStyle=cor;c.fillRect(0,0,W,H);c.globalCompositeOperation='source-over';
+}
+function labios(c){
+  const L=LABIOS;c.beginPath();
+  c.moveTo(L.x-L.l,L.y);
+  c.bezierCurveTo(L.x-L.l*0.6,L.y-L.t*0.9,L.x-L.l*0.25,L.y-L.t*1.15,L.x,L.y-L.t*0.55);
+  c.bezierCurveTo(L.x+L.l*0.25,L.y-L.t*1.15,L.x+L.l*0.6,L.y-L.t*0.9,L.x+L.l,L.y);
+  c.bezierCurveTo(L.x+L.l*0.55,L.y+L.b*1.1,L.x-L.l*0.55,L.y+L.b*1.1,L.x-L.l,L.y);
+  c.closePath();
+}
+const tintos={};
+function batomTinto(k,cor){const key=k+cor;if(tintos[key]) return tintos[key];const m=boca[k],c=tela(m.width,m.height),q=c.getContext('2d');q.drawImage(m,0,0);q.globalCompositeOperation='source-in';q.fillStyle=cor;q.fillRect(0,0,c.width,c.height);return tintos[key]=c;}
+// Maquiagens prontas: rosto inteiro + as 5 expressões com a mesma make. Carregam quando escolhidas.
+const MAKE_POS={x:304,y:286},EXP_POS={x:280,y:270},mk={};
+function pegaMake(n){if(n==='sem'||mk[n]) return;mk[n]={pronta:false};
+  Promise.all([carregar('m-'+n+'.webp?v=2'),...EXPR.map(k=>carregar('e-'+n+'-'+k+'.webp?v=8'))]).then(([m,...es])=>{mk[n]={pronta:true,rosto:m,expr:Object.fromEntries(EXPR.map((k,i)=>[k,es[i]]))};}).catch(()=>{delete mk[n];});}
+function expressao(k,ms){cara=k;caraAte=performance.now()+ms;}
+function maquiagem(){
+  const s=SOMBRAS[est.sombra][0];
+  if(s){ctx.save();ctx.globalCompositeOperation='multiply';
+    for(const o of OLHOS){const g=ctx.createRadialGradient(o.x,o.y,2,o.x,o.y,24);g.addColorStop(0,s+'b0');g.addColorStop(1,s+'00');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(o.x,o.y,26,11,0,0,Math.PI*2);ctx.fill();}
+    ctx.restore();}
+  const bl=BLUSHES[est.blush][0];
+  if(bl){ctx.save();ctx.globalCompositeOperation='multiply';
+    for(const o of BOCHECHAS){const g=ctx.createRadialGradient(o.x,o.y,1,o.x,o.y,20);g.addColorStop(0,bl+'90');g.addColorStop(1,bl+'00');ctx.fillStyle=g;ctx.beginPath();ctx.arc(o.x,o.y,20,0,Math.PI*2);ctx.fill();}
+    ctx.restore();}
+  const b=BATONS[est.batom][0];
+  if(b){const m=batomTinto(cara||'base',b);ctx.save();ctx.globalCompositeOperation='color';ctx.drawImage(m,ROSTO.x,ROSTO.y);
+    ctx.globalCompositeOperation='multiply';ctx.globalAlpha=0.55;ctx.drawImage(m,ROSTO.x,ROSTO.y);ctx.restore();}
+  if(UNHAS[est.unha][0]){prepararUnha();ctx.drawImage(unhaCor,0,0);}
+}
+
+// Cabelo com balanço: as linhas de baixo mexem um pouco, presas no alto da cabeça.
+function desenhaCabelo(img,t){
+  const amp=(reduz?0:1.4)+cabeloSacode*9;
+  ctx.drawImage(img,0,0,W,480,0,0,W,480);
+  for(let y=480;y<1300;y+=3){
+    const p=Math.max(0,Math.min(1,(y-480)/500));
+    const o=Math.sin(t*1.6+y*0.006)*amp*p+Math.sin(t*9+y*0.02)*cabeloSacode*4*p;
+    ctx.drawImage(img,0,y,W,4,o,y,W,4);
+  }
+}
+
+let capMask=null;carregar('capmask.webp?v=1').then(i=>capMask=i).catch(()=>{});
+const semCapCache=new Map();
+function semCap(img){
+  if(est.pent==='colado'||!capMask||!img) return img;
+  let c=semCapCache.get(img);
+  if(!c){c=document.createElement('canvas');c.width=img.width;c.height=img.height;const x=c.getContext('2d');
+    x.drawImage(img,0,0);x.globalCompositeOperation='destination-out';x.drawImage(capMask,-EXP_POS.x,-EXP_POS.y);semCapCache.set(img,c);}
+  return c;
+}
+function draw(){
+  const t=(performance.now()-t0)/1000;
+  for(const k of ['cx','cy','h']) cam[k]+=(camAlvo[k]-cam[k])*(reduz?1:0.12);
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
+  K=cv.height/cam.h;OX=cv.width/2-cam.cx*K;OY=cv.height/2-cam.cy*K;ctx.setTransform(K,0,0,K,OX,OY);
+  let sx=1,sy=1+(reduz?0:Math.sin(t*1.7)*0.004),dx=0,dy=0,rot=reduz?0:Math.sin(t*0.8)*0.004;
+  if(reac){
+    const k=Math.min(1,(performance.now()-reac.ini)/reac.dur);
+    if(reac.tipo==='riso'){dx=Math.sin(k*Math.PI*14)*7*(1-k);sy*=1-Math.sin(k*Math.PI*6)*0.012*(1-k);}
+    if(reac.tipo==='pulo'){dy=-Math.sin(k*Math.PI)*90;sy*=1+Math.sin(k*Math.PI)*0.02;}
+    if(reac.tipo==='feliz'){sy*=1+Math.sin(k*Math.PI*3)*0.014*(1-k);rot+=Math.sin(k*Math.PI*2)*0.02*(1-k);}
+    if(k>=1) reac=null;
+  }
+  ctx.save();ctx.translate(PIVO.x+dx,PIVO.y+dy);ctx.rotate(rot);ctx.scale(sx,sy);ctx.translate(-PIVO.x,-PIVO.y);
+  const agora=performance.now();
+  if(cara&&agora>caraAte) cara=null;
+  if(!cara&&!reduz&&agora>proxPisca){expressao('fecha',140);proxPisca=agora+rand(2600,5200);}
+  {const topo=(est.cima||est.vest);const cc=est.pent==='colado'?(topo&&corpoTop||corpo):(topo&&corpoSemTop||corpoSem);ctx.drawImage(cc,0,0);}
+  {const cobre=COBRE_PES[est.baixo]||COBRE_PES[est.vest];
+   const lista=[cobre?null:est.pes,est.vest?est.vest:est.cima,est.vest?null:est.baixo];
+   for(const ks of lista){const x=ks&&ximg[ks];
+     if(x&&x!==1){ctx.save();ctx.globalCompositeOperation='destination-out';ctx.drawImage(x,XPOS[ks][0],XPOS[ks][1]);ctx.restore();}}}
+  const M=est.make!=='sem'&&mk[est.make]&&mk[est.make].pronta?mk[est.make]:null;
+  if(M) ctx.drawImage(M.rosto,MAKE_POS.x,MAKE_POS.y);
+  if(cara) ctx.drawImage(semCap(M?M.expr[cara]:rosto[cara]),EXP_POS.x,EXP_POS.y);
+  maquiagem();
+  const semPes=COBRE_PES[est.baixo]||COBRE_PES[est.vest];
+  if(!semPes) desenhaRoupa(est.pes);
+  if(est.vest) desenhaRoupa(est.vest); else desenhaRoupa(est.baixo);
+  if(bracos&&(est.vest||est.baixo||(!semPes&&est.pes))){ctx.drawImage(bracosCom(est.vest||est.cima),0,0);if(UNHAS[est.unha][0]&&unhaCor) ctx.drawImage(unhaCor,0,0);}
+  if(!est.vest) desenhaRoupa(est.cima);
+  if(est.pent!=='colado') desenhaCabelo(cab[est.pent],t);
+  ctx.restore();
+  cabeloSacode*=0.97;
+  for(const c of coracoes){c.y+=c.vy;c.x+=Math.sin(c.f+c.y*0.03)*0.8;c.vida-=0.012;
+    ctx.globalAlpha=Math.max(0,c.vida);ctx.font='44px serif';ctx.fillText(c.e,c.x,c.y);}
+  ctx.globalAlpha=1;coracoes=coracoes.filter(c=>c.vida>0);
+  if(bolha){
+    const k=(performance.now()-bolha.ini)/1600;
+    if(k>1) bolha=null;else{
+      ctx.save();ctx.globalAlpha=Math.min(1,(1-k)*3);ctx.font='700 40px system-ui,sans-serif';
+      const w=ctx.measureText(bolha.txt).width+44,x=Math.min(W-w-10,Math.max(10,bolha.x-w/2)),y=bolha.y-90-k*20;
+      ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(x,y,w,66,33);ctx.fill();
+      ctx.beginPath();ctx.moveTo(bolha.x-10,y+64);ctx.lineTo(bolha.x,y+86);ctx.lineTo(bolha.x+12,y+64);ctx.fill();
+      ctx.fillStyle='#c2176f';ctx.fillText(bolha.txt,x+22,y+46);ctx.restore();
+    }
+  }
+}
+function loop(){draw();requestAnimationFrame(loop);}
+
+const FALAS={
+  barriga:['hihihi!','para, cócegas!','hahaha 💕','ai, que delícia'],
+  cabeca:['awn, carinho','ai, que fofo','mais, mais!','me sinto uma princesa'],
+  cabelo:['meu cabelo, não!','cuidado com o penteado','gostou, né?','é tudo meu, viu?'],
+  pe:['opa!','iupi!','tô pronta pra festa!'],
+  mao:['olha a unha!','manicure em dia','beijinho 💋']
+};
+function falar(tipo,x,y){const f=FALAS[tipo];bolha={txt:f[Math.floor(Math.random()*f.length)],x,y,ini:performance.now()};}
+function coisinhas(x,y,emo,n){for(let i=0;i<n;i++) coracoes.push({x:x+rand(-60,40),y:y+rand(-20,20),vy:rand(-2.4,-1.2),f:rand(0,6),vida:1,e:emo[i%emo.length]});}
+
+function pos(e){const r=cv.getBoundingClientRect();const sx=(e.clientX-r.left)*cv.width/r.width,sy=(e.clientY-r.top)*cv.height/r.height;return{x:(sx-OX)/K,y:(sy-OY)/K};}
+let pegaCabelo=null;
+cv.addEventListener('pointerdown',e=>{
+  const p=pos(e);
+  if(!pegaCabelo&&est.pent!=='colado'){const c=cab[est.pent];pegaCabelo=tela(W,H);pegaCabelo.getContext('2d').drawImage(c,0,0);}
+  let noCabelo=false;
+  if(est.pent!=='colado'&&pegaCabelo){const d=pegaCabelo.getContext('2d').getImageData(Math.round(p.x),Math.round(p.y),1,1).data;noCabelo=d[3]>120;}
+  const naCabeca=p.y<470&&p.x>250&&p.x<495;
+  if(naCabeca&&!(noCabelo&&p.y>420)){reac={tipo:'feliz',ini:performance.now(),dur:900};expressao('carinho',1300);falar('cabeca',p.x,p.y);coisinhas(p.x,p.y,['✨','💖'],4);}
+  else if(noCabelo){cabeloSacode=1;expressao('surpresa',900);falar('cabelo',p.x,p.y);coisinhas(p.x,p.y,['✨'],3);}
+  else if(p.y>560&&p.y<800&&p.x>280&&p.x<465){reac={tipo:'riso',ini:performance.now(),dur:1100};expressao('riso',1400);falar('barriga',p.x,p.y);coisinhas(p.x,p.y,['💖','💕','😂'],6);}
+  else if(p.y>1600){reac={tipo:'pulo',ini:performance.now(),dur:700};expressao('surpresa',800);falar('pe',p.x,p.y-300);coisinhas(p.x,p.y-80,['⭐'],3);}
+  else if(p.y>950&&p.y<1110&&(p.x<240||p.x>500)){reac={tipo:'feliz',ini:performance.now(),dur:700};expressao('pisca',900);falar('mao',p.x,p.y);coisinhas(p.x,p.y,['💅'],2);}
+});
+
+// Abas e opções.
+const ABAS=[['pent','Penteados'],['make','Maquiagem'],['cima','Parte de cima'],['baixo','Parte de baixo'],['vest','Vestidos'],['pes','Meia e sapato'],['unha','Unhas']];
+const CAM_ABA={pent:'busto',make:'busto',cima:'meio',baixo:'inteiro',vest:'inteiro',pes:'inteiro',unha:'inteiro'};
+function montaAbas(){
+  const box=document.getElementById('abas');box.innerHTML='';
+  ABAS.forEach(([id,nome])=>{const b=document.createElement('button');b.className='aba'+(id===aba?' on':'');b.textContent=nome;b.onclick=()=>{aba=id;camAlvo=CAM[CAM_ABA[id]];montaAbas();montaOpcoes();};box.appendChild(b);});
+}
+function montaOpcoes(){
+  const box=document.getElementById('opcoes');box.innerHTML='';
+  if(aba==='pent'){
+    PENTEADOS.forEach(([id,nome])=>{const b=document.createElement('button');b.className='op'+(est.pent===id?' on':'');
+      b.innerHTML=`<img src="t-${id}.webp" alt="" loading="lazy">${nome}`;
+      b.onclick=()=>{est.pent=id;pegaCabelo=null;cabeloSacode=0.8;reac={tipo:'feliz',ini:performance.now(),dur:800};montaOpcoes();};box.appendChild(b);});
+    return;
+  }
+  if(ROUPAS[aba]){
+    const lista=[[null,'Nada'],...ROUPAS[aba]];
+    lista.forEach(([id,nome])=>{const b=document.createElement('button');b.className='op'+(est[aba]===id?' on':'');
+      b.innerHTML=id?`<img src="t-r-${id}.webp?v=6" alt="" loading="lazy">${nome}`:`<span style="display:flex;align-items:center;justify-content:center;height:78px;margin-bottom:4px;background:#ffe2ee;font-size:30px;color:#c2176f">✕</span>${nome}`;
+      b.onclick=()=>{est[aba]=id;pegaRoupa(id);if(aba==='vest'&&id){est.cima=null;est.baixo=null;}if((aba==='cima'||aba==='baixo')&&id){est.vest=null;}
+        reac={tipo:'feliz',ini:performance.now(),dur:800};montaOpcoes();};box.appendChild(b);});
+    return;
+  }
+  if(aba==='make'){
+    MAKES.forEach(([id,nome])=>{const b=document.createElement('button');b.className='op'+(est.make===id?' on':'');
+      b.innerHTML=`<img src="t-mk-${id}.webp" alt="" loading="lazy">${nome}`;
+      b.onclick=()=>{est.make=id;pegaMake(id);reac={tipo:'feliz',ini:performance.now(),dur:800};montaOpcoes();};box.appendChild(b);});
+    return;
+  }
+  const lista={batom:BATONS,sombra:SOMBRAS,blush:BLUSHES,unha:UNHAS}[aba];
+  const g=document.createElement('div');g.className='grupo';
+  const c=document.createElement('div');c.className='cores';
+  lista.forEach(([cor,nome],i)=>{const b=document.createElement('button');b.className='cor'+(est[aba]===i?' on':'');b.title=nome;b.setAttribute('aria-label',nome);
+    b.style.background=cor||'repeating-linear-gradient(45deg,#fff 0 5px,#f1d6e2 5px 10px)';
+    b.onclick=()=>{est[aba]=i;montaOpcoes();};c.appendChild(b);});
+  g.appendChild(c);const n=document.createElement('b');n.textContent=lista[est[aba]][1];g.appendChild(n);box.appendChild(g);
+  if(aba==='unha'){const d=document.createElement('div');d.className='dica';d.style.padding='4px 0';d.textContent='Toque na mão dela pra ver.';box.appendChild(d);}
+}
+
+const FRASES={
+  natal:'Laço de cabelo na noite de Natal. Óbvio? Sim. Errado? Jamais.',
+  broche:'Diva dos anos 40 com broche de cristal. Hollywood mandou lembranças.',
+  cachinhos:'Cachinhos esculpidos um por um. Isso é penteado de quem tem paciência e plateia.',
+  colmeia:'Colmeia rocker com alfinete. A festa vai ter tumulto e a culpa vai ser do cabelo.',
+  molde:'Molde na testa e liso até a cintura. Desfile, querida, não ceia.',
+  lacos:'Tranças em laço. Confuso? Um pouco. Inesquecível? Totalmente.',
+  diva:'Cachos de diva. Volume de quem não pede licença pra entrar.',
+  coroa:'Coroa de tranças. A rainha da noite chegou e não avisou ninguém.',
+  juba:'Juba dos anos 80. Ocupou a pista inteira só com o cabelo.',
+  perola:'Pérola com cristal. Parece que saiu de dentro de uma ostra de luxo.',
+  torre:'Torre esculpida. Precisou abaixar pra passar pela porta, e valeu a pena.',
+  pinup:'Pin-up de Hollywood. Elegância que não sai de moda desde 1945.'
+};
+function veredito(){
+  const vestida=est.vest||(est.cima&&est.baixo);
+  if(!vestida&&!est.cima&&!est.baixo) return['REPROVADO','#b0102e','De lingerie na ceia de Natal? A IRA não publica isso, Cady. Escolhe uma roupa.'];
+  if(!vestida) return['QUASE','#e08a00','Metade do look chegou. Falta '+(est.cima?'a parte de baixo':'a parte de cima')+', querida.'];
+  if(!est.pes&&!COBRE_PES[est.baixo]&&!COBRE_PES[est.vest]) return['QUASE','#e08a00','Look lindo e pé descalço. Natal pede salto, Cady.'];
+  const fortes=[est.batom>0,est.sombra>0,est.blush>0,est.unha>0].filter(Boolean).length;
+  if(est.pent==='colado') return['QUASE','#e08a00','Cabelo colado na festa de Natal? Ousa, Cady. Escolhe um penteado.'];
+  if(est.pent==='natal'&&est.make==='natal') return['APROVADO','#0b4a2e','Laço de Natal e make vermelha. É a Perdição de Dezembro em pessoa.'];
+  if(est.make==='sem') return['QUASE','#e08a00','O penteado chegou, mas o rosto ficou em casa. Natal pede make, Cady.'];
+  if(est.make==='natal') return['APROVADO','#0b4a2e','Make de Natal do jeito certo: vermelho, dourado e zero medo.'];
+  if(est.pent==='natal'&&est.batom===1) return['APROVADO','#0b4a2e','Laço de Natal e batom vermelho. É a Perdição de Dezembro em pessoa.'];
+  if(fortes>=4&&est.sombra>0&&est.batom>0&&BATONS[est.batom][0]!==null&&est.sombra!==1&&est.blush===3) return['QUASE','#e08a00','Sombra, batom, blush e unha disputando atenção. Escolhe uma estrela, querida.'];
+  if(est.sombra===3&&est.batom===1) return['APROVADO','#0b4a2e','Verde e vermelho no rosto e ainda assim chique. Natal com classe existe.'];
+  return['APROVADO','#0b4a2e',FRASES[est.pent]];
+}
+document.getElementById('mandar').onclick=()=>{
+  camAlvo=CAM.inteiro;
+  reac={tipo:'feliz',ini:performance.now(),dur:900};expressao('pisca',1000);
+  setTimeout(()=>{
+    const fl=document.getElementById('flash');fl.style.opacity=1;setTimeout(()=>fl.style.opacity=0,180);
+    const [s,c,t]=veredito();const selo=document.getElementById('selo');
+    selo.textContent=s;selo.style.color=c;selo.style.borderColor=c;
+    document.getElementById('frase').textContent=t;
+    document.getElementById('veredito').style.display='flex';
+  },reduz?10:650);
+};
+document.getElementById('corpoTodo').onclick=()=>{camAlvo=camAlvo===CAM.inteiro?CAM.busto:CAM.inteiro;document.getElementById('corpoTodo').textContent=camAlvo===CAM.inteiro?'Ver de perto':'Ver de corpo inteiro';};
+document.getElementById('fechar').onclick=()=>document.getElementById('veredito').style.display='none';
+document.getElementById('recomecar').onclick=()=>{est={pent:'colado',make:'sem',batom:0,sombra:0,blush:0,unha:0,cima:null,baixo:null,vest:null,pes:null};pegaCabelo=null;montaOpcoes();};
+
+function fit(){DPR=Math.min(window.devicePixelRatio||1,3);const el=cv.parentElement;cv.width=Math.round(el.clientWidth*DPR);cv.height=Math.round(el.clientHeight*DPR);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';}
+const NOMES=PENTEADOS.map(p=>p[0]).filter(n=>n!=='colado');
+Promise.all([carregar('corpo.webp?v=3'),carregar('unhas.png'),...NOMES.map(n=>carregar('h-'+n+'.webp?v=14')),...EXPR.map(k=>carregar('f-'+k+'.webp?v=10')),...['base',...EXPR].map(k=>carregar('l-'+k+'.png')),carregar('corpo-sem.webp?v=5')]).then(([c,u,...rs])=>{
+  corpo=c;unhaMask=u;carregar('corpo-top.webp?v=1').then(i=>corpoTop=i);carregar('corpo-sem-top.webp?v=1').then(i=>corpoSemTop=i);NOMES.forEach((n,i)=>cab[n]=rs[i]);corpoSem=rs[rs.length-1];
+  EXPR.forEach((k,i)=>rosto[k]=rs[NOMES.length+i]);['base',...EXPR].forEach((k,i)=>boca[k]=rs[NOMES.length+EXPR.length+i]);
+  document.getElementById('carregando').remove();
+  camAlvo=CAM.busto;cam={...CAM.busto};montaAbas();montaOpcoes();fit();addEventListener('resize',fit);requestAnimationFrame(loop);
+}).catch(()=>{document.getElementById('carregando').textContent='Não consegui chamar a Cady.';});
+</script>
+</body>
+</html>
