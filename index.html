@@ -888,7 +888,232 @@ const E5={
  }
 };
 
-const EDS=[E1,E2,E3,E4,E5];
+/* ===================== EDIÇÃO 06 · NATAL DA PERDIÇÃO DA CADY · 24/12/2026 =====================
+   Cole este bloco inteiro logo antes da linha "const EDS=[...]" e acrescente E6 no fim da lista:
+   const EDS=[E1,E2,E3,E4,E5,E6];
+   O bloco já traz sozinho: a seção do jogo Vista a Cady, o Momento Cady, a nota da IRA, a aba
+   flutuante do jogo e a neve no site inteiro. Tudo isso só aparece quando a edição 06 está aberta.
+   ============================================================================================= */
+const E6=(()=>{
+  /* cabeçalho de cada hora da matéria, com a foto (se tiver) */
+  const hora=(h,t,img,alt)=>`P:<span class="e6-hora"><b>${h}</b>${t}</span>`+(img?`<span class="e6-vaga" data-vaga="FOTO DAS ${h.toUpperCase()}&#10;img/${img}"><img src="img/${img}" alt="${alt}" loading="lazy" onerror="this.remove()"></span>`:'');
+  const E={
+n:'06',slug:'natal-cady',name:'Edição de Natal',date:'24 de dezembro de 2026',star:'CADY',snow:1,
+theme:{hero:'#1a0509',heroInk:'#fdf1f2',heroSub:'#e6c3c8',heroLine:'#3a1219',band:'#a8102c',bandInk:'#fff',bandSub:'#ffd9df',card:'#0f4d2c',cardInk:'#fdf1f2',cardSub:'#c9e6d4',shoot:'#fbe9ec',shootInk:'#1a0509',shootSub:'#7a2a38',acc:'#f3c873',strong:'#b3122e',strongD:'#ff8099'},
+cover:{img:'img/n-capa.jpg',alt:'Capa da IRA: a Cady, fada de asas cor-de-rosa e cabelo loiro com mechas rosa, deitada sobre fundo branco, de meia vermelha de renda e enrolada num pisca-pisca',shade:0,ink:'#a8102c',kick:'#0f4d2c',sh:'0 1px 10px rgba(255,255,255,.9)',
+html:`<a class="cl r" style="right:4%;top:37%;width:50%" href="#p-06-capa"><span class="e6k">Edição de Natal</span><span class="e6t">PERDIÇÃO EM DOBRO</span><span class="e6i">O que tinha na caixa?</span><span class="e6r"></span><span class="e6q">“Cancela tudo.”</span><span class="e6s">A Cady, às 20h, sem explicar nada</span></a>
+<a class="cl" style="left:4%;bottom:4%;width:52%" href="vista-a-cady/"><span class="e6m" style="max-width:43cqw"><span class="e6k">Momento Cady</span><span class="e6i" style="font-size:2.9cqw">“Eu transicionei pra viver como a mulher que sempre fui”</span></span><span class="e6k" style="color:#a8102c">Jogo da edição ✦</span><span class="e6t">VISTA A CADY</span><span class="e6i">Quem veste ela é você</span></a>
+<a class="cl e6b" href="#p-06-lanc"><span class="e6k">Lançamento</span><span class="e6t">NOTA 9</span><span class="e6i">Dezembro da Perdição</span></a>`},
+toc:{title:'Perdição em dobro',dek:'Era pra ser a festa mais disputada do ano. Eu passei as doze horas antes com a Cady: o pijama, o ensaio, o provador e a caixa gigante que chegou sem remetente. Às 20h, de roupão no alto da escada, ela pegou o celular e disse duas palavras: “Cancela tudo.”',items:[
+['Jogo','vista-a-cady/','Vista a Cady'],
+['Matéria de capa','#p-06-capa','Faltavam 12 horas'],
+['Momento Cady','#p-06-momento','“Eu transicionei pra viver como a mulher que sempre fui”'],
+['Dez minutos','#p-06-dez','A lista do Papai Noel da Cady'],
+['Red Carpet','#p-06-rc','O dezembro da Cady em cinco looks'],
+['Shoot','#p-06-shoot','Sem Remetente'],
+['Lançamentos','#p-06-lanc','Dezembro da Perdição'],
+['Babado','#babado','O que tinha na caixa?']]},
+iv:{kick:'Matéria de capa',quote:'“Cancela tudo.”',cite:'Cady, às 20h, no último degrau da escada',title:'Faltavam 12 horas',dek:'O pijama, o ensaio, o provador e a caixa gigante que chegou sem remetente. Passei com a Cady o dia inteiro antes da festa de Natal. Eu só não sabia que ia voltar pra casa sem festa nenhuma pra contar.',more:'Ler a matéria'},
+dez:{title:'A lista do Papai Noel da Cady',dek:'Oito pedidos, um deles riscado. Ela respondeu rápido, antes de se arrepender.'},
+jogo:{img:'img/n-jogo.jpg',alt:'A Cady no salão, de capa branca, segurando uma tesoura e uma mecha rosa cortada',href:'vista-a-cady/',title:'Vista a Cady',lead:'A Cady confiou o cabelo dela a você. Não decepcione.',
+ x:['A festa foi cancelada, e o look que ela escolheu nunca saiu do quarto. Ninguém viu. Então hoje quem monta a Cady é você.',
+    'No salão, escolha o penteado e capriche na maquiagem. No provador, monte o look com roupa, meia e sapato.',
+    'Quando terminar, aperte Mandar pra IRA e receba o meu veredito na hora. Eu não alivio nem no Natal.',
+    'Tire print do seu look e mande pra mim. Os melhores eu reposto, e a Cady vai ver. 🎄'],cta:'Vestir a Cady agora'},
+momento:{img:'img/n-momento.jpg',alt:'A Cady sentada sozinha na beira da cama, de roupão, olhando pela janela',quote:'“Eu não transicionei pra me tornar uma mulher. Eu transicionei pra finalmente conseguir viver como a mulher que sempre fui.”',dek:'Entre o provador e o presente, a Cady sentou na beira da cama, ainda de roupão, e me pediu pra deixar o gravador ligado. Sem pergunta, sem pauta. Só ela.',more:'Ler o Momento Cady'},
+ira:{oi:'Meus amores,',x:['Vou tirar uns dias de férias pra ficar com a minha família. Mas a revista não para: no dia 31 sai a edição da Bagulhete do Ano, e quem realmente mereceu o título vai ganhar a capa.',
+ 'Eu volto em breve. Até lá, se comportem. E, se alguém descobrir o que tinha naquela caixa, me liga.'],fim:'Feliz Natal. 💋'},
+rc:{title:'O dezembro da Cady em cinco looks',dek:'O look da festa ficou trancado no quarto. Então eu revi o mês inteiro da Cady, do pink carpet ao ensaio de hoje de manhã. Tem aprovado, tem quase e tem uma revanche que ficou pra depois.',looks:[
+['img/n-look-1.jpg','Lançamento de Dezembro da Perdição','Aprovado','Pra lançar uma música chamada Perdição, ela foi vestida de perdição. Coerência é tudo.','Saint Laurent, Inverno 2026','Vestido de tule vinho, transparente da gola ao tornozelo, com a lingerie aparecendo por baixo de propósito. Pra lançar uma música chamada Perdição, ela foi vestida de perdição. Coerência é tudo. Melhor look do mês.'],
+['img/n-look-2.jpg','Desfile de Natal em Nova York','Aprovado','A Mamãe Noel que o pop estava esperando.','Dolce & Gabbana Alta Moda','Veludo vermelho, coração recortado no peito, luvas compridas e botas de pelo branco, cantando no alto de um carro alegórico com neve caindo. A Mamãe Noel que o pop estava esperando.'],
+['img/n-look-3.jpg','Tonight Show','Aprovado','Ela chegou vestida pra briga. Só não sabia que a briga ia ser da irmã.','Dion Lee, Outono 2026','Couro preto, fivela, corrente e bota plataforma. Ela chegou vestida pra briga. Só não sabia que a briga ia ser da irmã.'],
+['img/n-11h.jpg','Ensaio de hoje','Quase','Polaina com salto de jazz, Cady? Ou dança, ou desfila.','Miu Miu, Primavera 2027','Body vinho canelado, casaquinho de tricô rosa felpudo amarrado na cintura e polainas creme até o joelho. Fofo, esperto e no tom da era. Mas polaina com salto de jazz, Cady? Ou dança, ou desfila. As duas coisas ao mesmo tempo nem a coreógrafa aguentou.'],
+['img/b-look-5.jpg','Estreia das Bagulhetes','Não','Não é feio, mas da estrela da noite a gente esperava mais. A revanche ficou pra depois.','The Blonds, Outono 2026','O Red Carpet da edição passada já disse tudo: não é feio, mas da estrela da noite a gente esperava mais. A Cady me prometeu revanche hoje. A festa foi cancelada. A revanche, adiada.']]},
+shoot:{title:'Sem Remetente',cr:[['Foto','Lune Varela'],['Styling','Ozzy Prado'],['Beleza','Marisol Kane'],['Direção criativa','IRA']],dek:'Neste Natal, o presente é ela. Laço de cetim, caixa aberta, lareira e um pacote com formato de moto, parecido demais com a caixa que fez a Cady cancelar a festa.',imgs:[
+['img/n-shoot-1.jpg','Saindo da caixa. Sem cartão, sem nome.'],
+['img/n-shoot-2.jpg','Amarrada no laço de cetim.'],
+['img/n-shoot-3.jpg','Ajoelhada na frente da lareira.'],
+['img/n-shoot-4.jpg','O pacote em forma de moto. Parecido demais com a caixa das 18h.'],
+['img/n-shoot-5.jpg','O Papai Noel sem barba, sorrindo demais. Alguém sabe o nome?'],
+['img/n-shoot-6.jpg','Gorro, bota de verniz e nenhum cartão.'],
+['img/n-shoot-7.jpg','O laço visto de cima. Ela gostou tanto que repetiu.']]},
+lanc:{type:'albums',title:'Dezembro da Perdição',dek:'A faixa solo da Cady no álbum BAGULHETES ganhou vida própria e virou a trilha oficial do Natal dela.',albums:[
+{img:'img/n-single.jpg',alt:'Capa do single Dezembro da Perdição: a Cady de vestido de veludo vermelho, ajoelhada na neve',h:'Dezembro da Perdição, o single',n:'9',x:'Era pra estrear ao vivo hoje, na festa. Não estreou. Mas uma música chamada Perdição que termina com festa cancelada e caixa misteriosa já é a melhor divulgação do ano.'}],more:'Ler a resenha'},
+bab:[
+{t:'Convidados de salto e sem festa',w:'Festa cancelada',x:['Às 20h03, chegou a mensagem: “Festa cancelada. Feliz Natal.” Quem já estava maquiada no carro deu meia-volta.','Teve convidado que postou story arrumado e apagou cinco minutos depois. A produção não explicou nada, e a Cady não atendeu ninguém.']},
+{t:'7 Céus, mas nem todas no céu',w:'Música',x:['A Zaya, amiga íntima da Dany, lançou o segundo EP, 7 Céus. A Dany apoiou na hora. Mas o fã-clube das Bagulhetes jura que nem todas as irmãs deram play.','Quem não ouviu? Eu sei, mas é Natal, e eu estou de bom humor.']},
+{t:'Cadê a Pedry?',w:'Sumiço',x:['A conta continua fora do ar desde o Tonight Show. Na casa da Cady, ninguém falou o nome dela o dia inteiro.','Mas na lista do Papai Noel tinha um laço reservado pra ela. E uma cadeira, segundo a própria Cady, “só com nome”.']},
+{t:'A fila do Pedro Sampaio',w:'Fila',x:['A Cady diz que a fila andou, mas que ele continua com a senha na mão. A Luany não comentou.','E eu fico aqui me perguntando: um homem com senha na mão manda presente sem remetente?']}],
+posts:{
+capa:{cat:'Matéria de capa',title:'Faltavam 12 horas',dek:'A IRA saiu das férias por um dia pra acompanhar a Cady até a porta da festa de Natal. A festa nunca aconteceu.',who:'CADY',body:[
+'P:Eu avisei que ia tirar férias. Menti por um dia. Quando a Cady me chamou pra passar com ela as doze horas antes da festa de Natal, eu fiz a mala de volta e fui. Eu só não sabia que ia voltar pra casa sem festa nenhuma pra contar.',
+hora('8h','Café','n-8h.jpg','A Cady de pijama de cetim no café da manhã, com pão de queijo e morango na mesa'),
+'P:Cheguei e ela abriu a porta de pijama de cetim, cabelo preso num coque torto e zero maquiagem. Dezembro da Perdição tocava no último volume, vindo de algum lugar da casa.',
+'Q:São 8 da manhã do dia da sua festa de Natal e você ainda está de pijama. Qual é o primeiro ritual da Cady antes de virar a Cady?',
+'S:CADY|Skincare de olho fechado e Dezembro da Perdição no último volume. A Cady acorda primeiro. A artista só acorda depois do café.',
+'P:Na mesa, pão de queijo, morango e uma garrafa térmica com cara de esforço.',
+'Q:E quem fez esse café, porque eu duvido que tenha sido você.',
+'S:CADY|A Gaby jura que sabe fazer. Não sabe. Mas eu tomo, porque é Natal.',
+hora('11h','Ensaio','n-11h.jpg','A Cady no estúdio de dança, de body vinho e polainas, com os bailarinos atrás'),
+'P:O ensaio foi num estúdio de dança enorme, com parede de espelho, piso de madeira e cinco bailarinos atrás dela. A Cady no centro, de body vinho, casaquinho de tricô rosa amarrado na cintura e polainas, repetindo o mesmo passo até a coreógrafa parar de cruzar os braços. Hoje à noite, ela ia cantar Dezembro da Perdição ao vivo pela primeira vez.',
+'Q:Essa música foi escrita pra alguém?',
+'S:CADY|Foi escrita pra todo mundo que achou que eu ia ficar esperando. Se você se sentiu, é pra você.',
+'Q:Alguma das suas irmãs apareceu?',
+'S:CADY|A Gaby passou pra me dar um beijo, a Luany mandou áudio e a Dany ligou três vezes. Família é isso: ninguém aparece, mas todo mundo controla.',
+'N:Eu contei as ligações da Dany. Eram quatro.',
+hora('15h','Provador','n-15h.jpg','A Cady de costas, de roupão, olhando as três capas de roupa em cima da cama'),
+'P:Três capas de roupa fechadas em cima da cama, uma com o zíper meio aberto deixando escapar um brilho, e um par de sapatos jogado no tapete.',
+'Q:Como você escolhe o look de uma noite que é sua?',
+'S:CADY|Eu provo os três e fico com o que me dá vontade de chegar atrasada. Look bom é o que faz a festa esperar você.',
+'N:Ela escolheu um. Eu não vi qual. E agora ninguém vai ver.',
+'P:<a class="e6-cta" href="vista-a-cady/">✦ Vista a Cady do seu jeito</a>',
+hora('18h','O presente','n-18h.jpg','Dois entregadores carregando a caixa gigante branca com laço de veludo vermelho'),
+'P:A campainha tocou, e dois entregadores subiram com uma caixa enorme, branca, amarrada com uma fita vermelha de veludo. Nenhum cartão, nenhum nome e nenhuma pista. Só um formato estranho, comprido, com duas partes redondas embaixo.',
+'Q:Você tem ideia de quem mandou?',
+'S:CADY|Tenho três palpites e nenhum é bom. Mas caixa desse tamanho e sem nome? Alguém quer muito que eu pense nele.',
+'Q:Vai abrir agora?',
+'S:CADY|Depois. Presente misterioso a gente abre sozinha, de porta trancada.',
+'P:Ela tirou uma foto da caixa, mandou pra alguém e subiu pra se arrumar. Enquanto a maquiadora trabalhava, eu fiz as últimas perguntas.',
+'Q:É o primeiro Natal depois de tudo o que aconteceu no Tonight Show. Vai ter cadeira vazia hoje à noite?',
+'S:CADY|Mesa de Natal sempre tem cadeira sobrando. Esse ano, ela só tem nome.',
+'Q:Quem não pode faltar? E quem não foi convidada?',
+'S:CADY|Não pode faltar champanhe e as minhas irmãs. E quem não foi convidada sabe muito bem por quê.',
+'Q:Uma palavra pra como você quer acordar amanhã.',
+'S:CADY|Comentada.',
+'N:Ela não fazia ideia do quanto.',
+hora('19h','A porta trancada'),
+'P:Com a maquiagem pronta e ainda de roupão, a Cady pediu licença, levou a caixa pro quarto e trancou a porta. Eu ouvi a fita de veludo sendo puxada, o papel rasgando e, depois, nada. Vinte minutos de silêncio.',
+hora('20h','“Cancela tudo”','n-20h.jpg','A Cady descendo a escada de roupão de cetim vinho, com o carro esperando lá fora'),
+'P:Quando a porta abriu, ela desceu a escada devagar, de roupão de cetim bem fechado, cabelo e maquiagem impecáveis e só a ponta do salto aparecendo. O carro esperava lá fora, de porta aberta. Ela parou no último degrau, pegou o celular e ligou pra produção.',
+'S:CADY|Cancela tudo.',
+'P:Desligou. Olhou pra mim e disse só: “Hoje não, IRA.”',
+'P:Eu perguntei o que tinha na caixa. Ela sorriu do jeito que só quem guarda um segredo sorri e subiu de volta pro quarto.',
+'F:O carro foi embora vazio. Os convidados receberam a mensagem já de salto. E eu voltei pras minhas férias com a única pergunta que me tira o sono: o que tinha naquela caixa?']},
+momento:{cat:'Momento Cady',title:'“Eu transicionei pra viver como a mulher que sempre fui”',dek:'Entre o provador e o presente, a Cady sentou na beira da cama, ainda de roupão, e me pediu pra deixar o gravador ligado. Sem pergunta, sem pauta. Só ela.',img:['img/n-momento.jpg','A Cady sentada sozinha na beira da cama, de roupão, olhando pela janela'],body:[
+'P:<span class="e6-mono">Ser uma mulher trans nunca foi um caminho fácil. Desde pequena, precisei lidar com inseguranças, medo da rejeição e a dificuldade de ser compreendida. Minha transição foi um processo de reencontro comigo mesma, com momentos lindos, mas também muitas dores.</span>',
+'P:<span class="e6-mono">E agora, como uma popstar trans em ascensão, existem outros desafios. Às vezes sinto que preciso trabalhar duas vezes mais pra ser reconhecida pelo meu talento, porque algumas pessoas parecem mais interessadas na minha identidade do que na minha música. Também existe o preconceito, os comentários maldosos e a pressão de representar uma comunidade inteira enquanto ainda estou construindo o meu próprio caminho. Mas não quero que a minha transexualidade seja vista como uma limitação.</span>',
+'P:<span class="e6-mono">Eu não transicionei pra me tornar uma mulher. Eu transicionei pra finalmente conseguir viver como a mulher que sempre fui. Tenho orgulho da minha história e quero que a minha música seja lembrada tanto quanto a mulher que eu sou.</span>',
+'N:Depois ela levantou, secou o canto do olho sem borrar o delineado e voltou pro espelho. Eu desliguei o gravador. Tem coisa que não leva veredito, querida. Leva aplauso.']},
+dez:{cat:'Dez minutos com a IRA',title:'A lista do Papai Noel da Cady',dek:'Entre o provador e o presente, a Cady me mostrou a lista de pedidos de Natal dela. Oito itens, um deles riscado. Eu fui perguntando, e ela foi respondendo rápido, antes de se arrepender.',body:[
+'P:<span class="e6-carta"><span class="e6-carta-t">Querido Papai Noel,</span><span class="e6-li">1. um batom que não sai nem com beijo</span><span class="e6-li">2. um prêmio que ninguém consiga abafar</span><span class="e6-li">3. senhas pro Pedro Sampaio</span><span class="e6-li">4. um look que a IRA aprove</span><span class="e6-li">5. um mimo pra TW</span><span class="e6-li">6. um presente pra Pedry</span><span class="e6-li">7. um presente sem remetente pra uma irmã</span><span class="e6-li">8. <span class="e6-risco" aria-label="item riscado"></span></span><span class="e6-ass">Cady ♡</span></span>',
+'Q:Primeiro pedido da sua lista: um batom que não sai nem com beijo. É pra festa ou pra repetir o corredor do banheiro?','S:CADY|Pros dois. Mulher prevenida não escolhe.',
+'Q:Segundo pedido: um prêmio que ninguém consiga abafar. Aceitaria o troféu de 2024 com dois anos de atraso?','S:CADY|Aceito. Troféu atrasado brilha igual, querida. Só pesa mais pra quem escondeu.',
+'Q:Terceiro: senhas pro Pedro Sampaio. Ele ainda está na fila, ou a fila andou?','S:CADY|A fila andou. Mas ele continua com a senha na mão.',
+'Q:Quarto: um look que a IRA aprove. Ainda dói aquele Não do pink carpet?','S:CADY|Doeu? Doeu. Mas hoje à noite você me paga com um Aprovado.',
+'Q:Quinto pedido é pra TW. O que você pediria pro Papai Noel deixar na casa dela?','S:CADY|Um espelho. Pra ela ver o que todo mundo já viu.',
+'Q:Sexto: a Pedry ganha presente seu esse ano?','S:CADY|Ganha. Um laço. O resto ela desembrulha sozinha.',
+'Q:Se você pudesse mandar um presente sem remetente pra uma das suas irmãs, pra qual Bagulhete seria, e o que teria dentro da caixa?','S:CADY|Pra Luany. Um fone de ouvido, pra ela parar de escutar quem não merece.',
+'Q:Última: tem um pedido riscado na sua lista. O que estava escrito?','S:CADY|Se eu contar, deixa de ser riscado, IRA.',
+'N:E dobrou a lista antes que eu conseguisse ler contra a luz. Mas eu vi uma letra maiúscula no começo da linha. E eu sei contar.']},
+rc:{cat:'Red Carpet',title:'O dezembro da Cady em cinco looks',lead:'O look da festa ficou trancado no quarto. Então eu revi o mês inteiro da Cady, do pink carpet ao ensaio de hoje de manhã. Tem aprovado, tem quase e tem uma revanche que ficou pra depois.',looksGal:1,fin:'<b>Veredito final da IRA:</b> três aprovados, um quase e uma dívida. Melhor look do mês: o lançamento de Dezembro da Perdição, de Saint Laurent. A revanche: adiada, junto com a festa. Cady, querida, o meu Aprovado continua guardado. Ele não vence.'},
+shoot:{cat:'Shoot',title:'Sem Remetente',lead:'Neste Natal, o presente é ela. Amarrada num laço de cetim, saindo de dentro da caixa, ajoelhada na frente da lareira e montada num pacote embrulhado com um formato que lembra uma moto. Em uma das fotos, aparece um Papai Noel sem barba, sorrindo demais. Ninguém da produção soube me dizer o nome dele. Bastidores, créditos e uma coincidência que eu não consigo ignorar: o pacote em forma de moto do ensaio é parecido demais com a caixa que chegou às 18h. A mesma que fez a Cady cancelar a festa.',shootGal:1},
+lanc:{cat:'Lançamentos',title:'Dezembro da Perdição, o single da Cady',dek:'Doce por fora e perigosa por dentro.',img:['img/n-single.jpg','Capa do single Dezembro da Perdição: a Cady de vestido de veludo vermelho, ajoelhada na neve'],body:[
+'H:Dezembro da Perdição|9',
+'P:A faixa solo da Cady no álbum BAGULHETES ganhou vida própria e virou a trilha oficial do Natal dela. É doce por fora e perigosa por dentro, com refrão de quem não pede desculpa. Era pra estrear ao vivo hoje, na festa. Não estreou. Mas, sinceramente? Uma música chamada Perdição que termina com festa cancelada e caixa misteriosa já é a melhor divulgação do ano.']}
+}};
+
+  /* ---------- extras da edição 06: jogo, Momento Cady, nota da IRA, aba e neve (só com a 06 aberta) ---------- */
+  const css=`
+.e6-jg{background:#0d3a2a;color:#fdf1f2;padding:0}
+.e6-jg-ban{position:relative;display:block;max-width:1240px;margin:0 auto;aspect-ratio:3/2;overflow:hidden;container-type:inline-size}
+.e6-jg-ban img{width:100%;height:100%;object-fit:cover}
+.e6-jg-over{position:absolute;left:52%;right:4%;top:50%;transform:translateY(-50%);color:#fff}
+.e6-jg-over .k{display:inline-block;background:#a8102c;color:#fff;font:800 clamp(10px,2.2cqw,14px)/1 Manrope,sans-serif;padding:1.2cqw 2.2cqw;border-radius:99px;margin-bottom:2cqw}
+.e6-jg-over b{display:block;font:400 11cqw/1 "Pinyon Script",cursive;color:#ffd9e8}
+.e6-jg-over i{display:block;font:italic 400 3.4cqw/1.3 "Bodoni Moda",Georgia,serif;margin-top:1.4cqw;color:#fdf1f2}
+.e6-jg-txt{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 56px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.e6-jg-txt p{font-size:17px;max-width:60ch;margin:0 0 8px;color:#cfe5da}
+.e6-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:99px;background:#a8102c;color:#fff;font-weight:800;font-size:17px;box-shadow:0 8px 0 #5e0919;margin-top:12px;justify-self:start;animation:e6p 1.8s ease-in-out infinite}
+@keyframes e6p{50%{transform:translateY(-3px)}}
+@media(min-width:900px){.e6-jg-txt{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 56px}.e6-jg-over b{font-size:9cqw}}
+.e6-mc{background:#f6e3d8;color:#2a0a14}
+.e6-mc-g{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
+.e6-mc-g img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:3px;box-shadow:0 30px 60px -35px rgba(60,10,20,.5)}
+.e6-mc .kick{color:#b3122e}
+.e6-mc blockquote{margin:0 0 20px;font:italic 400 clamp(28px,5vw,52px)/1.15 "Bodoni Moda",Georgia,serif}
+.e6-mc p{font-size:17px;max-width:52ch;margin:0 0 18px;color:#6b3a45}
+@media(min-width:900px){.e6-mc-g{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:72px}}
+.e6-ni{padding:56px max(5vw,16px) 64px}
+.e6-ni-in{max-width:560px;margin:0 auto}
+.e6-ni h2{font:400 clamp(34px,6vw,48px)/1 "Bodoni Moda",Georgia,serif;margin:0 0 18px;color:var(--ira)}
+:root[data-theme=dark] .e6-ni h2{color:var(--iraL)}
+.e6-ni-c{background:#fffdf8;color:#2a1a1e;border:1px solid #e7d9d3;border-radius:4px;padding:26px 24px 20px;box-shadow:0 14px 30px -18px rgba(40,10,20,.35)}
+.e6-ni-c p{font:italic 400 18px/1.6 "Bodoni Moda",Georgia,serif;margin:0 0 12px}
+.e6-ni-c .oi{font-style:normal;font-weight:700}
+.e6-ni-c .sig{font:400 44px/1 "Pinyon Script",cursive;color:var(--ira);margin-top:4px;text-align:right}
+.cl .e6k{display:block;font:800 clamp(9px,2.1cqw,26px)/1.25 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0f4d2c;margin-bottom:.5cqw}
+.cl .e6t{display:block;font:400 5.8cqw/.95 Anton,Impact,sans-serif;color:#a8102c;white-space:nowrap}
+.cl .e6i{display:block;font:italic 400 3.2cqw/1.2 "Bodoni Moda",Georgia,serif;color:#1a0509}
+.cl .e6q{display:block;font:italic 400 5cqw/1 "Bodoni Moda",Georgia,serif;color:#a8102c}
+.cl .e6s{display:block;font:600 clamp(9px,2cqw,24px)/1.3 Manrope,sans-serif;color:#1a0509;margin-top:.6cqw}
+.cl .e6r{display:block;width:9cqw;height:.35cqw;min-height:2px;background:#a8102c;margin:2.2cqw 0 1.8cqw auto}
+.cl .e6m{display:block;margin-bottom:2.6cqw}
+.cl.e6b{right:4%;bottom:5%;width:21cqw;height:21cqw;border-radius:50%;background:#a8102c;text-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 1cqw 3cqw rgba(60,0,15,.35)}
+.cl.e6b .e6k{color:#ffd9df;margin:0;letter-spacing:.06em;font-size:clamp(8px,1.8cqw,22px)}.cl.e6b .e6t{color:#fff;font-size:5.4cqw;margin:.4cqw 0}.cl.e6b .e6i{color:#fff;font-size:2.3cqw;line-height:1.15;padding:0 2cqw}
+#e6Tab{position:fixed;right:14px;bottom:16px;z-index:40;display:flex;align-items:center;gap:8px;background:#a8102c;color:#fff;font:800 15px/1 Manrope,system-ui,sans-serif;padding:13px 18px 13px 13px;border-radius:99px;box-shadow:0 10px 26px rgba(80,0,20,.4);transform:translateY(160%);transition:transform .35s}
+#e6Tab.on{transform:none}
+#e6Tab i{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--ira);align-items:center;justify-content:center;font-style:normal}
+#e6Neve{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60}
+.e6-hora{display:flex;align-items:baseline;gap:12px;font:400 30px/1.1 "Bodoni Moda",Georgia,serif;margin:44px 0 14px;padding-top:18px;border-top:1px solid var(--line)}
+.e6-hora b{font:400 54px/.9 Anton,Impact,sans-serif;color:var(--strong)}
+:root[data-theme=dark] .e6-hora b{color:var(--strongD)}
+.e6-vaga{position:relative;display:block;aspect-ratio:4/5;margin:0 0 6px;border-radius:3px;overflow:hidden;border:2px dashed var(--line);background:repeating-linear-gradient(45deg,transparent 0 12px,rgba(168,16,44,.06) 12px 24px)}
+.e6-vaga::before{content:attr(data-vaga);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;white-space:pre-line;font:800 13px/1.5 Manrope,sans-serif;color:var(--mute);padding:16px}
+.e6-vaga img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.e6-cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;background:#a8102c;color:#fff!important;font-weight:800;font-size:16px}
+.e6-mono{display:block;font:italic 400 22px/1.55 "Bodoni Moda",Georgia,serif;padding-left:18px;border-left:3px solid var(--strong)}
+.e6-carta{display:block;position:relative;background:#fffdf6;background-image:repeating-linear-gradient(180deg,transparent 0 35px,#e8dcd2 35px 36px);border-radius:4px;padding:22px 20px 18px 50px;margin:8px 0 30px;box-shadow:0 16px 34px rgba(60,10,20,.16);transform:rotate(-1deg);color:#2c1a5c}
+.e6-carta::before{content:"";position:absolute;left:34px;top:0;bottom:0;width:2px;background:#f0a7b8}
+.e6-carta-t{display:block;font:400 40px/1.2 "Pinyon Script",cursive;color:#a8102c;margin-bottom:6px}
+.e6-li{display:block;font:italic 400 19px/36px "Bodoni Moda",Georgia,serif}
+.e6-risco{display:inline-block;vertical-align:middle;width:70%;height:15px;border-radius:8px;background:repeating-linear-gradient(-25deg,#2c1a5c 0 3px,#2c1a5cbb 3px 6px)}
+.e6-ass{display:block;text-align:right;font:400 34px/1 "Pinyon Script",cursive;color:#d6247a;margin-top:6px}
+@media(prefers-reduced-motion:reduce){.e6-btn{animation:none}}`;
+  const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+  const novo=(id,cls,depoisDe)=>{const s=document.createElement('section');s.id=id;s.className=cls;s.hidden=true;const ref=document.getElementById(depoisDe);(ref||document.body).insertAdjacentElement(ref?'afterend':'beforeend',s);return s};
+  const sec=novo('jogo','e6-jg','entrevistas');
+  const mc=novo('momento-cady','band e6-mc','red-carpet');
+  const mi=novo('nota-ira','e6-ni','babado');
+  const tab=document.createElement('a');tab.id='e6Tab';tab.hidden=true;document.body.appendChild(tab);
+  const cv=document.createElement('canvas');cv.id='e6Neve';cv.hidden=true;cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
+  const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ativo=false,fl=[],W=0,H=0,cx=cv.getContext('2d');
+  const tam=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};
+  const floco=t=>({x:Math.random()*W,y:t?Math.random()*H:-8,r:1.2+Math.random()*2.8,v:.4+Math.random()*1,o:Math.random()*6.3,a:.55+Math.random()*.45});
+  const neve=()=>{if(!ativo)return;requestAnimationFrame(neve);cx.clearRect(0,0,W,H);
+    for(let i=0;i<fl.length;i++){const f=fl[i];f.y+=f.v;f.o+=.012;f.x+=Math.sin(f.o)*.4;if(f.y>H+8)fl[i]=floco(false);
+      cx.globalAlpha=f.a*.35;cx.fillStyle='#8fa3bf';cx.beginPath();cx.arc(f.x,f.y,f.r+1.1,0,6.283);cx.fill();
+      cx.globalAlpha=f.a;cx.fillStyle='#fff';cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill();}
+    cx.globalAlpha=1};
+  addEventListener('resize',()=>{if(ativo)tam()});
+  let vendoJogo=false,naCapa=true;
+  const aba=()=>tab.classList.toggle('on',!sec.hidden&&!vendoJogo&&!naCapa);
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(e=>{vendoJogo=e[0].isIntersecting;aba()},{threshold:.2}).observe(sec);
+    const capa=document.getElementById('capa');if(capa)new IntersectionObserver(e=>{naCapa=e[0].isIntersecting;aba()},{threshold:0}).observe(capa);
+  }
+  const sync=()=>{
+    const on=(document.getElementById('edLabel')||{}).textContent==='Edição 06',j=E.jogo,m=E.momento,r=E.ira;
+    sec.hidden=mc.hidden=mi.hidden=tab.hidden=!on;
+    if(on){
+      sec.innerHTML=`<a class="e6-jg-ban" href="${j.href}"><img src="${j.img}" alt="${j.alt}" loading="lazy"><span class="e6-jg-over"><span class="k">Jogo da edição · Novo</span><b>${j.title}</b><i>${j.lead}</i></span></a><div class="e6-jg-txt"><div>${j.x.slice(0,2).map(p=>`<p>${p}</p>`).join('')}</div><div>${j.x.slice(2).map(p=>`<p>${p}</p>`).join('')}<a class="e6-btn" href="${j.href}">${j.cta} ✦</a></div></div>`;
+      mc.innerHTML=`<div class="wrap e6-mc-g"><a href="#p-06-momento"><img src="${m.img}" alt="${m.alt}" loading="lazy"></a><div><p class="kick">Momento Cady</p><blockquote>${m.quote}</blockquote><p>${m.dek}</p><a class="more" href="#p-06-momento">${m.more}</a></div></div>`;
+      mi.innerHTML=`<div class="e6-ni-in"><h2>IRA</h2><div class="e6-ni-c"><p class="oi">${r.oi}</p>${r.x.map(p=>`<p>${p}</p>`).join('')}<p>${r.fim}</p><div class="sig">IRA</div></div></div>`;
+      tab.href=j.href;tab.innerHTML=`<i>✦</i>${j.title}`;
+    }
+    aba();
+    if(on&&location.hash==='#jogo'&&!sync.foi){sync.foi=1;setTimeout(()=>sec.scrollIntoView(),50)}
+    if(on&&!ativo&&!calmo){ativo=true;cv.hidden=false;tam();fl=Array.from({length:Math.round(Math.min(90,W/6))},()=>floco(true));neve()}
+    if(!on&&ativo){ativo=false;cv.hidden=true}
+  };
+  const lb=document.getElementById('edLabel');
+  if(lb)new MutationObserver(sync).observe(lb,{childList:true,characterData:true,subtree:true});
+  setTimeout(sync,0);
+  return E;
+})();
+/* ===================== FIM DA EDIÇÃO 06 ===================== */
+
+const EDS=[E1,E2,E3,E4,E5,E6];
 let cur=EDS[EDS.length-1],last='capa';
 const $=id=>document.getElementById(id);
 
