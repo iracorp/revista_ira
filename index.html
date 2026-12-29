@@ -1113,7 +1113,213 @@ lanc:{cat:'Lançamentos',title:'Dezembro da Perdição, o single da Cady',dek:'D
 })();
 /* ===================== FIM DA EDIÇÃO 06 ===================== */
 
-const EDS=[E1,E2,E3,E4,E5,E6];
+/* ===================== EDIÇÃO 07: LUANY, BAGULHETE DO ANO (31/12/2026) =====================
+   Cole este bloco inteiro antes da linha  const EDS=[...]  e acrescente E7 no fim da lista.
+   Os extras (jogo, Momento Luany, bilhete da IRA e a revoada) só aparecem com a 07 aberta. */
+const E7=(()=>{
+  const JOGO='bagulia/'; /* endereço do jogo no site */
+  const andar=(n,t,img,alt,deitada)=>`P:<span class="e7-andar"><b>${n}</b>${t}</span><span class="e7-foto${deitada?' d':''}"><img src="img/${img}" alt="${alt}" loading="lazy"></span>`;
+  const E={
+n:'07',slug:'luany',name:'Edição Bagulhete do Ano',date:'31 de dezembro de 2026',star:'LUANY',
+theme:{hero:'#151430',heroInk:'#fdf0dc',heroSub:'#cfc9dc',heroLine:'#2f2d52',band:'#2c4270',bandInk:'#fff6e8',bandSub:'#d9e0f0',card:'#faba68',cardInk:'#1c1230',cardSub:'#4d2f22',shoot:'#f9e6d6',shootInk:'#2a0a10',shootSub:'#7a3a34',acc:'#faba68',strong:'#b0101b',strongD:'#ff9086'},
+cover:{img:'img/l-capa.jpg',alt:'Capa da IRA: a Luany, fada de cabelo ruivo ao vento, vestida de guarás-vermelhos ao amanhecer',shade:0,ink:'#fff6e8',kick:'#faba68',sh:'0 1px 8px rgba(22,20,52,.6)',
+html:`<a class="cl r e7-pr" href="#p-07-capa"><span class="e7k">Bagulhete do Ano</span><span class="e7g">LUANY</span><span class="e7i">“Ninguém conhece<br>100% de mim”</span></a>
+<a class="cl" style="left:3%;top:23.4%;width:33%" href="#p-07-rc"><span class="e7k">Red Carpet</span><span class="e7i" style="white-space:nowrap;font-size:3.5cqw">Oito looks, um não</span></a>
+<a class="cl" style="left:3%;top:44%;width:25%" href="#p-07-momento"><span class="e7k">Momento Luany</span><span class="e7i">“Não quero gastar a voz que me resta”</span></a>
+<a class="cl" style="left:3%;bottom:3%;width:11.6%" target="_blank" rel="noopener" href="${JOGO}"><span class="e7k">Jogo</span><span class="e7t" style="font-size:3.75cqw">BAGÚLIA</span><span class="e7s">A horda vem de noite</span></a>
+<a class="cl r" style="right:3%;bottom:3%;width:15.5%" href="#p-07-dez"><span class="e7k">Dez minutos</span><span class="e7t" style="font-size:3.8cqw">CINCO CADEIRAS, QUATRO TAÇAS</span></a>`},
+toc:{title:'Luany, a Bagulhete do Ano',dek:'A Bagulhete do Ano fala das irmãs, de Blowers e do personagem que assume o controle quando a porta do elevador fecha. Eu perguntei da descida. Ela desceu comigo.',items:[
+['Entrevista','#p-07-capa','A descida do elevador'],
+['Momento Luany','#p-07-momento','“Não quero gastar a voz que me resta”'],
+['Jogo',JOGO,'Bagúlia'],
+['Dez minutos','#p-07-dez','Cinco cadeiras, quatro taças'],
+['Shoot','#p-07-shoot','Revoada'],
+['Red Carpet','#p-07-rc','O ano em looks'],
+['Babado','#babado','Quem é o rosto conhecido?'],
+['Bilhete da IRA','#e7-nota','Eu volto com fome']]},
+iv:{kick:'Entrevista exclusiva',quote:'“Ninguém conhece 100% de mim.”',cite:'Luany, à IRA',title:'A descida do elevador',dek:'A música dela só conta a subida. Eu fui perguntar do resto: das irmãs, da raiva, da Pedry e do que ela deixa pra trás em 2026.',more:'Ler a entrevista'},
+dez:{title:'Cinco cadeiras, quatro taças',dek:'O ano das Bagulhetes em dez minutos. Eu botei a mesa. Nem todo mundo sentou.'},
+jogo:{img:'img/l-jogo.jpg',alt:'A Luany com uma serpente verde nos ombros e a horda subindo pela barra do vestido, com o logo do Bagúlia',href:JOGO,title:'A horda vem de noite',
+ x:['Você começa com a Luany, um arco e uma fogueira. As irmãs, você conquista. E não reclama comigo se amanhecer sem ninguém.'],cta:'Jogar Bagúlia'},
+momento:{img:'img/l-momento.jpg',alt:'A Luany de véu vinho e espada, com os guarás dormindo em volta',quote:'“Não quero gastar a voz que me resta gritando com alguém sem ouvidos.”',dek:'Como é ser aplaudida por tanta gente e ainda esperar o aplauso de quem te viu crescer?',more:'Ler o Momento Luany'},
+ira:{oi:'Meus amores,',x:['disseram que eu não sei tirar férias. É verdade. Mas agora eu desligo o celular, juro.','Entrem em 2027 do jeito que a Luany me ensinou: escolhendo vocês primeiro. Eu volto em breve, e volto com fome.'],fim:'Feliz ano novo. 💋'},
+rc:{title:'O ano em looks',dek:'Tapete, rua e palco. Revi 2026 inteiro no corpo da Luany. Teve fogo, teve flor demais e teve um dia em que ela sumiu no tapete.',looks:[
+['img/l-look-3.jpg','Amarelo, na rua','Aprovado','Parou o trânsito, e tinha trânsito.',''],
+['img/l-look-2.jpg','Pétalas pink','Aprovado','Com o cabelo ruivo, parecia uma flor pegando fogo.','Tomo Koizumi, Outono 2026'],
+['img/l-look-1.jpg','Vestido de fogo','Aprovado','Pegou fogo num tapete que já era vermelho e, mesmo assim, só se viu ela.',''],
+['img/l-look-4.jpg','Paetê verde e vinho','Quase','Verde em cima, vermelho embaixo e brilho no corpo inteiro. Em dezembro, querida, isso tem outro nome e uma estrela na ponta.',''],
+['img/l-look-5.jpg','Rosa de babados','Quase','Flor no pescoço, flor na cintura, flor no pé. Eu tiraria uma. Qualquer uma.',''],
+['img/l-look-6.jpg','Vermelho curto','Não','Vestido vermelho, cabelo vermelho, tapete vermelho. Passei dez minutos procurando ela.',''],
+['img/l-look-7.jpg','Franja de cristal, no palco','Aprovado','A franja dança antes dela.',''],
+['img/l-look-8.jpg','Pelúcia e vinil, no palco','Aprovado','Pelúcia, vinil, arrastão e luva. No papel, é crime. Nela, é show.','']]},
+shoot:{title:'Revoada',cr:[['Foto','Murilo Paz'],['Styling','Valentina Reis'],['Beleza','Jussara Lins'],['Direção criativa','IRA']],dek:'Lama, seda, um cavalo sem sela e pássaro que não obedece ninguém. Ela também não.',imgs:[
+['img/l-shoot-1.jpg','O bando acordou antes do sol.'],
+['img/l-shoot-2.jpg','Sem sela, sem rédea e sem pedir licença.'],
+['img/l-shoot-3.jpg','Três pousaram. Ela nem mexeu o braço.'],
+['img/l-shoot-4.jpg','A flor é grande. A preguiça é maior.'],
+['img/l-shoot-5.jpg','Ele passou na frente da lente. Ficou melhor assim.']]},
+lanc:{type:'albums',title:'',dek:'',albums:[]},
+bab:[
+{t:'Quem é o rosto conhecido?',w:'Coração',x:['A Luany me contou que tem alguém fixo, “já tem um bom tempo”. Nome, ela não deu. Eu fui olhar as fotos dela com outros olhos, e sugiro que vocês façam o mesmo.']},
+{t:'A caixa continua fechada',w:'Mistério',x:['Uma semana depois do Natal, a Cady ainda não disse o que tinha dentro. Só sei que era comprida e tinha duas partes redondas embaixo.','Eu tenho um palpite. Ele faz barulho.']},
+{t:'A cadeira que ninguém pediu',w:'Bastidor',x:['Pro cenário do Dez minutos, eu pedi quatro cadeiras. Chegaram cinco. A produção jura que o número veio anotado no pedido, com letra de irmã.']}],
+posts:{
+capa:{cat:'Entrevista exclusiva',title:'A descida do elevador',dek:'A Bagulhete do Ano fala das irmãs, de Blowers e do personagem que assume o controle quando a porta do elevador fecha.',body:[
+'P:Eu prometi férias pra mim mesma e furei pela segunda vez. Quando a Luany virou a Bagulhete do Ano, eu mandei mensagem: dez perguntas, sem pressa e sem assessoria. Achei que ela ia fugir de metade. Não fugiu de nenhuma.',
+andar('10º','A festa','l-materia-1.jpg','A Luany de preto ao lado de um pavão, na beira da água'),
+'Q:Bagulhete do Ano numa família de cinco. Isso dá festa ou dá briga? Quem foi a primeira irmã a te dar parabéns?',
+'A:A Dany, claro. Ela é sempre tão receptiva com todas, sempre tomando a frente de tudo.',
+'Q:E quem demorou? Pode falar. Eu não conto pra ninguém, só publico.',
+'A:Kkkkkkkk quem tava mais no fundo da mesa era a Gaby, né.',
+'N:Gaby, querida, do fundo da mesa também dá pra bater palma.',
+andar('9º','A pintura','l-materia-2.jpg','A Luany deitada, com pássaros brancos saindo da pintura atrás dela',1),
+'Q:No teu ensaio tem um pássaro que é metade pintura, metade bicho vivo. Eu olhei e pensei em ti. Quanto dessa Luany que o povo aplaude é de verdade e quanto é pintura?',
+'A:Eu mostro pouco do que realmente sou. Acredito que ninguém conhece 100% de mim, a não ser eu mesma.',
+'Q:E isso é charme ou é defesa?',
+'A:Defesa. Se você se revela demais, as pessoas pegam aquilo que era a sua força e usam pra te botar pra baixo.',
+'Q:Então me leva pra antes da pintura. Antes de palco, cílio e segurança, existia uma casa cheia de menina. Quem era tu ali no meio?',
+'A:A diferente. Eu me diferencio das minhas irmãs em muitos quesitos. Enquanto eu apreciava a indústria musical, elas achavam aquilo um ato de horror.',
+'Q:Pera. As Bagulhetes achavam música um horror?',
+'A:Achavam! Mas era algo que me trazia paz. E é ótimo ir contra a manada.',
+'N:Hoje a manada inteira canta o refrão. Eu chamaria de vingança, mas é fim de ano.',
+'Q:E quando é tu que precisa de colo, é na Dany que tu vai?',
+'A:É. A Dany é maravilhosa com conselhos. São daqueles que fazem você agir e até te mudam.',
+andar('7º','A raiva','l-materia-3.jpg','A Luany com uma flecha na boca, cercada de flechas floridas'),
+'Q:Foi tu que me disse, na edição das cinco, que não há raiva que não transborde. Só que eu nunca te vi gritar. Pra onde ela vai quando a porta fecha?',
+'A:Eu sou uma pessoa estressada por si só, mas não deixo isso me afetar. Eu guardo tudo dentro de mim.',
+'Q:Guardar tudo também é um jeito de deixar afetar, viu?',
+'A:Uma hora ela sai de alguma forma. Em desabafo ou no choro, mas sai.',
+'Q:Então vamos pro desabafo que virou hit. O povo rebola e canta Blowers gritando, mas eu fui ler a letra. Aquilo é conversa de aplicativo. É “sem local”, é “pode subir”. Tu escreveu rindo ou escreveu com raiva?',
+'A:Rindo! Foi em meio a piadas e histórias antigas. Uma junção de comentários com uns pensamentos que vieram durante encontrinhos noturnos. Quem nunca teve um, né?',
+'N:Próxima pergunta.',
+'Q:Tem um pedacinho que quase ninguém nota. Antes de subir, tu se olha no espelho, ajeita o cabelo e respira. O que passa na tua cabeça nesses segundos?',
+'A:Não sei explicar. Acho que meu corpo é trocado por um sem problemas, sem preocupações, sem bagagem. É quando um personagem assume o controle e pensa em apenas um foco.',
+'Q:E esse personagem canta “cinco estrelas” como quem avalia uma entrega. Teve um dia em que tu percebeu que, pra eles, tu era o pedido?',
+'A:Muitas vezes. Mas eu parava e pensava que era recíproco. Eu estava recebendo o que queria e entregando o que eles queriam. O personagem assumia toda a narrativa, sabe?',
+'Q:E, por baixo do personagem, tu estava procurando o quê?',
+'A:Aquilo que eu sempre busquei, mas que nunca seria pedido pra mim por espontânea vontade.',
+'N:Eu tinha uma piada pronta aqui. Guardei.',
+andar('3º','A descida','l-materia-4.jpg','A Luany de costas, de vestido verde-musgo, embaixo de uma árvore na chuva'),
+'Q:A música toda é o elevador subindo. Me conta da descida. Algum deles já perguntou teu nome?',
+'A:Olha, eu sou uma pessoa seletiva. Mostro o que eu quero e demonstro o que eu quero. Não é um número alto.',
+'Q:E tu já desceu querendo que alguém pedisse pra tu ficar?',
+'A:A busca sempre foi por algo fixo, mesmo que de forma casual. É o que está acontecendo agora, já tem um bom tempo, e assim eu estou satisfeita. Um rosto conhecido é diferente, de fato. É melhor.',
+'N:Um rosto conhecido. Reli três vezes e continuo sem o nome. Tudo bem, eu sou paciente.',
+andar('2º','O lugar vazio','l-materia-5.jpg','A Luany de preto no meio da água escura, com cisnes negros em volta'),
+'Q:Falando em rosto conhecido, tem um lugar vazio nas fotos da família. Longe das câmeras, do que tu mais sente falta na Pedry?',
+'A:A Pedry é uma pessoa sem muito filtro, e acho que isso torna ela do jeito que ela é. Temos muito em comum. É divertida, interessante de conversar e sincera no que pensa e no que fala.',
+'N:Ela respondeu tudo no presente. “É”, nunca “era”. Eu reparo nessas coisas.',
+'P:<span class="e7-andar"><b>T</b>Meia-noite</span>',
+'Q:Meia-noite, taça na mão. O que tu deixa em 2026 e não leva nem se pedirem de joelhos?',
+'A:Minha autossabotagem. Mentalizei isso em 2026 e deu certo.',
+'Q:E o que entrou no lugar dela?',
+'A:Me escolher antes de tudo. Viver pra mim, pensar em mim e não no que irão pensar. É algo tão livre, e eu espero que 2027 traga ainda mais disso.',
+'F:<b>Palavra final da IRA:</b> a música só conta a subida. Eu perguntei da descida, e ela desceu comigo. Me mostrou o que quis, do tamanho que quis. Deve ser isso que chamam de se escolher. Feliz 2027, querida.']},
+momento:{cat:'Momento Luany',title:'“Não quero gastar a voz que me resta”',dek:'Como é ser aplaudida por tanta gente e ainda esperar o aplauso de quem te viu crescer?',img:['img/l-momento.jpg','A Luany de véu vinho e espada, com os guarás dormindo em volta'],body:[
+'P:<span class="e7-mono">A minha vida inteira parece apenas um rótulo de produto, que é nomeado conforme o pensamento das pessoas. Não tenho a chance de escolher o produto, o tipo, o sabor, a marca, quanto mais o rótulo. É como gritar sozinha. E, mesmo se mostrando, é como falar em silêncio, já que aquilo em que eles preferem acreditar é na ideia que eles criaram pra mim.</span>',
+'P:<span class="e7-mono">O momento que me leva agora é o momento em que eu assumi a narrativa. Claro que foram poucos momentos, mas eu manuseio ela quando consigo. É exaustivo e cansativo sempre estar nessa posição. E onde encontrei uma saída sem cobranças, sem rótulos, sem personagens, é na música, nos meus gostos, que, mesmo ridicularizados por todo mundo, são algo meu e apenas meu.</span>',
+'P:<span class="e7-mono">A música que escuto quando choro em silêncio é apenas minha, e o sentimento é apenas meu.</span>',
+'P:<span class="e7-mono">Mesmo que se estenda por anos e anos, não vou virar as costas e vou enfrentar. Mesmo que o enfrentamento seja me abster, ou apenas ficar ouvindo calada, porque não quero gastar a voz que me resta gritando com alguém sem ouvidos.</span>',
+'P:<span class="e7-mono">E, no final de tudo, a minha verdade e a minha escolha vão prevalecer.</span>']},
+dez:{cat:'Dez minutos com a IRA',title:'Cinco cadeiras, quatro taças',dek:'O ano das Bagulhetes em dez minutos. Eu botei a mesa. Nem todo mundo sentou.',img:['img/l-dez.jpg','Mesa posta no campo ao amanhecer, com cinco cadeiras, quatro taças e guarás em volta'],tl:[
+['10:00','O troféu que ninguém viu','Pra entender 2026, tem que voltar pra 2024. A Dany e a Cady levam as categorias principais do Awards, e o mundo responde com silêncio. A Dany me resumiu assim: “Era como ir pra Lua e não ter o nome citado em nenhum tabloide.” Elas esperaram dois anos. Eu não teria esperado o coquetel.'],
+['9:00','Bestie, ao vivo','A Luany senta num certo sofá das manhãs, ganha abraço demorado e sorri como quem perdoou. Todo mundo achou lindo. Eu achei quieto demais.'],
+['8:00','BE$$$T','No dia seguinte, às 20h, a gente entendeu o sorriso. A Luany abre a música, cada irmã tem o seu verso, e a internet decora o refrão antes de dormir. A Cady explicou melhor que eu: “Não pedi boicote, pedi play.”'],
+['7:00','Cinco no tapete','Estreia do álbum, tudo rosa, e cinco irmãs na mesma foto. Seis faixas e quatro solos. Faz a conta. Teve uma que fez.'],
+['6:00','O intervalo','Tonight Show, sofá do Nick Fallon. As câmeras desligam, a Dany levanta, e o resto é tapa, cabelo e segurança. Ela volta despenteada e canta como se nada tivesse acontecido. A Pedry assistiu sentada.'],
+['5:00','#ForaPedry','Número 1 do Brasil, com cobra em 80 mil comentários. Horas depois, a conta some. “A internet não sabe fazer silêncio, então eu fiz por ela”, ela me disse.'],
+['4:00','Quatro assinaturas','Sai o comunicado das Bagulhetes. Fala de família, de erro e de quem levanta quem caiu. Eu contei as assinaturas duas vezes, pra ter certeza.'],
+['3:00','A Suíça','No meio da guerra, a Gaby me jura que é neutra. “Sou a Suíça, mas até a Suíça tem suas fronteiras.” Pouco antes, ela tinha postado e apagado uma frase: família é quem fica.'],
+['2:00','Cancela tudo','Natal na casa da Cady. Chega uma caixa enorme, sem nome. Ela abre de porta trancada, desce a escada de roupão e cancela a festa inteira com duas palavras.'],
+['1:00','A quinta cadeira','Eu perguntei pra Pedry se ela tinha um recado pras irmãs. Ela respondeu: “Elas sabem o meu número.” Perguntei pra Cady da cadeira vazia no Natal. “Esse ano, ela só tem nome.”']],
+end:'Acabou o tempo. São cinco cadeiras e quatro taças servidas. A garrafa ainda está na mesa.'},
+rc:{cat:'Red Carpet',title:'O ano em looks',lead:'Tapete, rua e palco. Revi 2026 inteiro no corpo da Luany. Teve fogo, teve flor demais e teve um dia em que ela sumiu no tapete.',looksGal:1,fin:'<b>Veredito final da IRA:</b> cinco aprovados, dois quases e um não. Melhor look do ano: o de fogo.'},
+shoot:{cat:'Shoot',title:'Revoada',lead:'Lama, seda, um cavalo sem sela e pássaro que não obedece ninguém. Ela também não.',shootGal:1}
+}};
+
+  const css=`header a[hidden]{display:none!important}
+.cl .e7k{display:block;font:800 clamp(9px,2.3cqw,28px)/1.2 Manrope,sans-serif;color:#faba68;margin-bottom:.9cqw}
+.cl .e7g{display:block;font:400 13.4cqw/.98 Anton,Impact,sans-serif;white-space:nowrap}
+.cl .e7t{display:block;font:400 4.3cqw/1.06 Anton,Impact,sans-serif}
+.cl .e7i{display:block;font:italic 400 3.7cqw/1.14 "Bodoni Moda",Georgia,serif}
+.cl .e7s{display:block;font:600 clamp(9px,2.5cqw,30px)/1.25 Manrope,sans-serif;margin-top:.7cqw}
+.e7-pr{right:3%;top:23.4%;width:32%}.e7-pr .e7i{margin-top:1.2cqw}
+.e7-cv{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#e7Ceu{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60}
+.e7-jg{background:#150a24;color:#fdf0dc}
+.e7-jg-g{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr)}
+.e7-jg img{width:100%;aspect-ratio:1122/1402;object-fit:cover}
+.e7-jg-t{padding:32px max(5vw,16px) 56px}
+.e7-jg .kick{color:#faba68}
+.e7-jg h2{font-size:clamp(40px,7vw,76px);margin-bottom:16px}
+.e7-jg p{font-size:17px;max-width:46ch;margin:0 0 22px;color:#d8cbe6}
+.e7-btn{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border-radius:99px;background:#12755f;color:#fff;font-weight:800;font-size:17px}
+@media(min-width:900px){.e7-jg-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:32px}}
+.e7-mc{background:#07080f;color:#fdf0dc}
+.e7-mc-g{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
+.e7-mc-g img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:3px}
+.e7-mc .kick{color:#faba68}
+.e7-mc blockquote{margin:0 0 20px;font:italic 400 clamp(28px,5vw,52px)/1.15 "Bodoni Moda",Georgia,serif}
+.e7-mc p{font-size:17px;max-width:52ch;margin:0 0 18px;color:#b9bccb}
+@media(min-width:900px){.e7-mc-g{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:72px}}
+.e7-ni{padding:56px max(5vw,16px) 64px}.e7-ni-in{max-width:560px;margin:0 auto}
+.e7-ni h2{font:400 clamp(34px,6vw,48px)/1 "Bodoni Moda",Georgia,serif;margin:0 0 18px;color:var(--ira)}
+:root[data-theme=dark] .e7-ni h2{color:var(--iraL)}
+.e7-ni-c{background:#fffdf8;color:#2a1a1e;border:1px solid #e7d9d3;border-radius:4px;padding:26px 24px 20px}
+.e7-ni-c p{font:italic 400 18px/1.6 "Bodoni Moda",Georgia,serif;margin:0 0 12px}
+.e7-ni-c .oi{font-style:normal;font-weight:700}.e7-ni-c .sig{font:400 44px/1 "Pinyon Script",cursive;color:#0f4f4c;margin-top:4px;text-align:right}
+.e7-andar{display:flex;align-items:baseline;gap:12px;font:400 30px/1.1 "Bodoni Moda",Georgia,serif;margin:44px 0 14px;padding-top:18px;border-top:1px solid var(--line)}
+.e7-andar b{font:400 54px/.9 Anton,Impact,sans-serif;color:var(--strong)}:root[data-theme=dark] .e7-andar b{color:var(--strongD)}
+.e7-foto{display:block}.e7-foto img{width:100%;border-radius:3px;aspect-ratio:1122/1402;object-fit:cover}.e7-foto.d img{aspect-ratio:3/2}
+.e7-mono{display:block;font:italic 400 22px/1.55 "Bodoni Moda",Georgia,serif;padding-left:18px;border-left:3px solid var(--strong)}`;
+  const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+  const novo=(id,cls,ref)=>{const s=document.createElement('section');s.id=id;s.className=cls;s.hidden=true;document.getElementById(ref).insertAdjacentElement('afterend',s);return s};
+  const jg=novo('e7-jogo','e7-jg','entrevistas'),mc=novo('momento-luany','band e7-mc','red-carpet'),ni=novo('e7-nota','e7-ni','babado');
+
+  /* ---------- a revoada: um bando preso à capa (passa por trás da Luany) e outro que acompanha a revista inteira ---------- */
+  const ceu=document.createElement('canvas');ceu.id='e7Ceu';ceu.hidden=true;ceu.setAttribute('aria-hidden','true');document.body.appendChild(ceu);
+  const cap=document.createElement('canvas');cap.className='e7-cv';cap.setAttribute('aria-hidden','true');
+  const a=ceu.getContext('2d'),b=cap.getContext('2d'),folha=new Image(),corpo=new Image();
+  const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches,R=Math.random;
+  let on=false,W=0,H=0,D=1,cw=0,ch=0,cd=0,t0=0,sy=0,raf=0,pag=[],bando=[];
+  const ave=(i,n,capa)=>{const p=Math.pow(R(),1.5);return{capa,p,x:(i+R()*.8)/n,y:capa?(R()<.35?.02+R()*.18:.2+R()*.42):.12+R()*.8,d:i===0?1:-1,v:(.052+.05*p)*(capa?1:1.05),f:R()*32,b:24+R()*9-7*p,w:R()<.6?0:1,o:R()*6.3,am:.006+R()*.014,ix:0,iy:0,vx:0,vy:0}};
+  const medir=()=>{D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;ceu.width=W*D;ceu.height=H*D};
+  const pinta=(c,q,x,y,l)=>{const k=Math.floor(q.f)%32+q.w*32,h=l*200/224;c.save();c.translate(x,y);if(q.d>0)c.scale(-1,1);c.rotate(Math.sin(q.o)*.05);c.drawImage(folha,k%8*224,(k>>3)*200,224,200,-l/2,-h/2,l,h);c.restore()};
+  const passo=(q,dt)=>{q.f+=q.b*dt*(.72+.28*Math.sin(q.o*.9));q.o+=dt*1.1;q.x+=q.d*q.v*dt;q.vx-=(q.vx*1.6+q.ix*.9)*dt;q.vy-=(q.vy*1.6+q.iy*.9)*dt;q.ix+=q.vx*dt;q.iy+=q.vy*dt};
+  const quadro=t=>{if(!on)return;if(!calmo)raf=requestAnimationFrame(quadro);const dt=Math.min(.05,(t-t0)/1000||.016);t0=t;
+    const lendo=!document.getElementById('art').hidden,cv=document.getElementById('cover'),r=cv.getBoundingClientRect(),ve=!lendo&&r.bottom>0&&r.top<H,s=scrollY,ds=lendo?0:s-sy;sy=s;
+    a.setTransform(D,0,0,D,0,0);a.clearRect(0,0,W,H);
+    if(ve){if(cap.parentNode!==cv)cv.appendChild(cap);if(cw!==r.width||ch!==r.height||cd!==D){cw=r.width;ch=r.height;cd=D;cap.width=cw*D;cap.height=ch*D}b.setTransform(D,0,0,D,0,0);b.globalCompositeOperation='source-over';b.clearRect(0,0,cw,ch);
+      for(const q of bando){passo(q,dt);const l=cw*(.075+.2*q.p),m=l/cw;if(q.x<-m)q.x=1+m;if(q.x>1+m)q.x=-m;pinta(b,q,q.x*cw+q.ix,(q.y+Math.sin(q.o)*q.am)*ch+q.iy,l)}}
+    a.save();if(ve){a.beginPath();a.rect(0,0,W,H);a.rect(r.left,r.top,r.width,r.height);a.clip('evenodd')}
+    pag.forEach((q,i)=>{passo(q,dt);q.y-=ds*(.25+.35*q.p)/H;const l=Math.min(118,Math.max(48,W*(.15+.13*q.p)))*(lendo?.8:1),m=l/W;
+      if(q.x<-m||q.x>1+m){q.x=q.d<0?1+m:-m;q.y=.1+R()*.8}if(q.y<-.12)q.y+=1.24;if(q.y>1.12)q.y-=1.24;
+      if(lendo&&i>1)return;const x=q.x*W+q.ix,y=(q.y+Math.sin(q.o)*q.am)*H+q.iy;pinta(a,q,x,y,l);if(ve)pinta(b,q,x-r.left,y-r.top,l)});
+    a.restore();
+    if(ve&&corpo.complete){b.globalCompositeOperation='destination-out';b.drawImage(corpo,0,0,cw,ch)}};
+  const espanta=e=>{if(!on||calmo)return;const r=cap.getBoundingClientRect(),vai=(q,x,y)=>{const dx=x-e.clientX,dy=y-e.clientY,z=Math.hypot(dx,dy)||1;if(z<170){const f=(170-z)*3.2;q.vx+=dx/z*f;q.vy+=dy/z*f-60;q.f+=6}};
+    bando.forEach(q=>vai(q,r.left+q.x*cw+q.ix,r.top+q.y*ch+q.iy));pag.forEach(q=>vai(q,q.x*W+q.ix,q.y*H+q.iy))};
+  addEventListener('pointerdown',espanta,{passive:true});addEventListener('resize',()=>{if(on)medir()});
+  document.addEventListener('visibilitychange',()=>{if(on&&!calmo){cancelAnimationFrame(raf);if(!document.hidden)raf=requestAnimationFrame(quadro)}});
+
+  const sync=()=>{
+    const v=document.getElementById('edLabel').textContent==='Edição 07',j=E.jogo,m=E.momento,r=E.ira;
+    jg.hidden=mc.hidden=ni.hidden=ceu.hidden=!v;document.getElementById('lancamentos').hidden=v;document.querySelectorAll('header a[href="#lancamentos"]').forEach(x=>x.hidden=v);
+    if(v){
+      jg.innerHTML=`<div class="e7-jg-g"><a target="_blank" rel="noopener" href="${j.href}"><img src="${j.img}" alt="${j.alt}" loading="lazy"></a><div class="e7-jg-t"><p class="kick">Jogo da edição</p><h2>${j.title}</h2>${j.x.map(p=>`<p>${p}</p>`).join('')}<a class="e7-btn" target="_blank" rel="noopener" href="${j.href}">${j.cta}</a></div></div>`;
+      mc.innerHTML=`<div class="wrap e7-mc-g"><a href="#p-07-momento"><img src="${m.img}" alt="${m.alt}" loading="lazy"></a><div><p class="kick">Momento Luany</p><blockquote>${m.quote}</blockquote><p>${m.dek}</p><a class="more" href="#p-07-momento">${m.more}</a></div></div>`;
+      ni.innerHTML=`<div class="e7-ni-in"><h2>IRA</h2><div class="e7-ni-c"><p class="oi">${r.oi}</p>${r.x.map(p=>`<p>${p}</p>`).join('')}<p>${r.fim}</p><div class="sig">IRA</div></div></div>`;
+      if(!on){on=true;medir();sy=scrollY;bando=Array.from({length:17},(_,i)=>ave(i,17,true));pag=Array.from({length:6},(_,i)=>ave(i,6,false));
+        const vai=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(quadro)};if(folha.src)vai();else{corpo.src='img/l-capa-corpo.png';folha.onload=vai;folha.src='img/l-guaras-voo.webp'}}
+    }else if(on){on=false;cancelAnimationFrame(raf);cap.remove()}
+  };
+  new MutationObserver(sync).observe(document.getElementById('edLabel'),{childList:true,characterData:true,subtree:true});
+  setTimeout(sync,0);
+  return E;
+})();
+/* ===================== FIM DA EDIÇÃO 07 ===================== */
+
+const EDS=[E1,E2,E3,E4,E5,E6,E7];
 let cur=EDS[EDS.length-1],last='capa';
 const $=id=>document.getElementById(id);
 
